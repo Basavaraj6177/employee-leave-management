@@ -1,0 +1,302 @@
+/* ---------- GLOBAL ---------- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  color: #333333;
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e1e4e8;
+  z-index: 1000;
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-left a {
+  margin-right: 15px;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 500;
+}
+
+.navbar-left a:last-child {
+  margin-right: 0;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-right a {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 500;
+}
+
+.user-info {
+  font-weight: 500;
+  color: #333;
+}
+
+.logout-btn {
+  background: #007bff;
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.logout-btn:hover {
+  background: #0056b3;
+}
+
+/* ---------- LAYOUT CONTAINERS ---------- */
+
+/* Small pages: login, register, apply, profile */
+.container-box {
+  background: #ffffff;
+  max-width: 420px;
+  margin: 100px auto 40px; /* pushed down so nav doesn't cover it */
+  padding: 24px 28px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Table-heavy pages: My Requests, Pending, All */
+.page-container {
+  max-width: 1000px;
+  margin: 100px auto 40px;
+  padding: 24px 28px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Dashboards */
+.dashboard-container {
+  max-width: 900px;
+  margin: 100px auto 40px;
+  padding: 24px 28px 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+
+h2, h3 {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #ffffff;
+  color: #333;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #666;
+}
+
+/* Buttons */
+button {
+  background: #007bff;
+  color: #ffffff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+/* ---------- TABLES ---------- */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;  /* horizontal scroll on small screens */
+}
+
+table {
+  width: 100%;
+  min-width: 600px;  /* so columns don't crush on very small screens */
+  background: #ffffff;
+  border-collapse: collapse;
+}
+
+th {
+  background: #007bff;
+  color: #ffffff;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  color: #333333;
+}
+
+/* ---------- DASHBOARD STAT CARDS + LAYOUT ---------- */
+
+.dashboard-flex {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.stats-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.stat-card {
+  background: #f8f9ff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid #e0e4ff;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.chart-wrapper {
+  flex-basis: 300px;
+  max-width: 300px;
+  margin-top: 10px;
+}
+
+/* ---------- RESPONSIVE RULES ---------- */
+
+/* Tablets & small laptops */
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .container-box,
+  .page-container,
+  .dashboard-container {
+    margin: 90px 12px 24px;
+    max-width: calc(100% - 24px);
+    padding: 18px 16px;
+  }
+
+  h2, h3 {
+    text-align: left;
+  }
+
+  button {
+    width: 100%;     /* easier tapping on mobile */
+    text-align: center;
+  }
+
+  .dashboard-flex {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chart-wrapper {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  table {
+    min-width: 500px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .navbar-left a {
+    margin-right: 8px;
+    font-size: 0.9rem;
+  }
+
+  .user-info {
+    font-size: 0.85rem;
+  }
+
+  table {
+    min-width: 450px;
+  }
+}
+
+
+input[type="search"],
+input[placeholder*="Search"] {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  border-radius: 6px;
+  outline: none;
+}
+
+input[type="search"]:focus,
+input[placeholder*="Search"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+}
+/* Make date picker icon always visible */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  display: block;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0) contrast(100%);
+}

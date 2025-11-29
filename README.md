@@ -1,3 +1,6 @@
+
+
+````markdown
 # 📋 Employee Leave Management System (MERN Stack)
 
 A fully functional **Employee Leave Management System** built using the **MERN Stack**, featuring:
@@ -15,37 +18,51 @@ This project simulates a **real-world HR Leave Management System** suitable for 
 
 ---
 
-## 🚀 Features Implemented
+## 📌 Table of Contents
+
+- [🚀 Features](#-features)
+- [🏗 Tech Stack](#-tech-stack)
+- [⚙️ Installation & Setup](#️-installation--setup)
+- [📊 Dashboard Preview](#-dashboard-preview)
+- [📧 Email Notifications](#-email-notifications)
+- [📄 PDF Export](#-pdf-export)
+- [📱 Responsive Design](#-responsive-design)
+- [🧠 Future Scope](#-future-scope)
+- [📸 Screenshots](#-screenshots)
+- [📄 Report / PPT Topics](#-report--ppt-topics)
+- [👨‍💻 Developer Info](#-developer-info)
+- [📜 License](#-license)
+
+---
+
+## 🚀 Features
 
 | Feature | Employee | Manager |
 |---------|----------|---------|
 | Login / Register (Role-based) | ✔ | ✔ |
-| Apply for Leave | ✔ | 🚫 |
-| View My Requests | ✔ | 🚫 |
-| Cancel Pending Leave (History Kept) | ✔ | 🚫 |
+| Apply for Leave | ✔ | ❌ |
+| View My Requests | ✔ | ❌ |
+| Cancel Pending Leave (History Kept) | ✔ | ❌ |
 | Dashboard with Pie Chart | ✔ | ✔ |
-| View Pending Requests | 🚫 | ✔ |
-| Approve / Reject Leave | 🚫 | ✔ |
+| View Pending Requests | ❌ | ✔ |
+| Approve / Reject Leave | ❌ | ✔ |
 | Email Notifications (All Actions) | ✔ | ✔ |
 | PDF Export | ✔ My Requests | ✔ All Requests |
-| Search & Filter Requests | 🚫 | ✔ |
+| Search & Filter Requests | ❌ | ✔ |
 | Responsive UI | ✔ | ✔ |
 
 ---
 
-## 🏗 Tech Stack (MERN)
+## 🏗 Tech Stack
 
 | Layer | Technology |
 |------|-------------|
-| Frontend | React + React Router + Axios + Chart.js + React Hot Toast |
-| Backend | Node.js + Express.js |
+| Frontend | React, React Router, Axios, Chart.js, React Hot Toast |
+| Backend | Node.js, Express.js |
 | Database | MongoDB Atlas + Mongoose |
-| Auth | JWT (JSON Web Token) |
+| Authentication | JWT (JSON Web Token) |
 | Email Service | Nodemailer + Gmail SMTP |
-| Styling | Responsive CSS (Custom) |
-
----
-
+| Styling | Custom Responsive CSS |
 
 ---
 
@@ -53,15 +70,22 @@ This project simulates a **real-world HR Leave Management System** suitable for 
 
 ### 🔹 Clone the Project
 ```bash
-git clone https://github.com/yourusername/employee-leave-management.git
+git clone https://github.com/YOUR-USERNAME/employee-leave-management.git
 cd employee-leave-management
+````
 
-## Backend setup
+---
+
+### 🔹 Backend Setup
+
+```bash
 cd backend
 npm install
+```
 
-Create a file named .env inside backend/ and paste:
+Create a file named **`.env`** in `backend/` and paste:
 
+```env
 MONGODB_URI=your_mongo_uri_here
 JWT_SECRET=supersecretkey
 PORT=5000
@@ -73,97 +97,97 @@ SMTP_USER=youremail@gmail.com
 SMTP_PASS=your-app-password
 SMTP_FROM="Leave System <youremail@gmail.com>"
 MANAGER_NOTIFY_EMAIL=manager@gmail.com
+```
 
-## Run backend:
+Run backend:
 
+```bash
 npm run dev
+```
 
-## Frontend Setup
+---
+
+### 🔹 Frontend Setup
+
+```bash
 cd frontend
 npm install
 npm install chart.js react-chartjs-2 react-hot-toast
 npm run dev
+```
 
+---
 
-📊 Dashboard Preview
-🔹 Employee Dashboard
+## 📊 Dashboard Preview
 
-Total Requests
+### 🔹 Employee Dashboard
 
-Approved / Pending / Rejected / Cancelled
+* View All My Leave Requests
+* Approved / Pending / Rejected / Cancelled
+* Pie Chart (Chart.js)
+* PDF Export of Leave History
 
-Pie Chart (Chart.js)
+### 🔹 Manager Dashboard
 
-PDF Export of Leave History
+* View Pending Leave Requests
+* Approve / Reject with Comment
+* Real-Time Search & Filter
+* PDF Export of All Requests
+* Auto Email Notifications
 
-🔹 Manager Dashboard
+---
 
-Pending Approvals
+## 📧 Email Notifications
 
-Real-Time Search & Filter
+| Action                   | Email Sent To |
+| ------------------------ | ------------- |
+| Employee applies         | Manager       |
+| Manager approves         | Employee      |
+| Manager rejects          | Employee      |
+| Employee cancels pending | Manager       |
 
-Approve / Reject Requests
+🚀 Implemented using **Nodemailer + Gmail SMTP**
 
-Email Notifications
+---
 
-PDF Export of All Requests
-
-
-📧 Email Notifications (Nodemailer)
-Action	Email Sent To
-Employee applies	Manager
-Manager approves	Employee
-Manager rejects	Employee
-Employee cancels	Manager
-
-
-📄 PDF Export Feature
+## 📄 PDF Export
 
 ✔ Employee → My Leave Requests
 ✔ Manager → All Requests
-✔ Backend uses pdfkit
-✔ Frontend uses Axios Blob to download
+✔ Backend → `pdfkit`
+✔ Frontend → Axios Blob Download
 
-📱 Responsive Design
+---
 
-✔ Works on Mobile, Tablet, Desktop
-✔ Dashboard adjusts automatically
-✔ Table scrolls on small screens
-✔ Buttons optimized for touch
+## 📱 Responsive Design
 
-🧠 Future Scope (Can Be Added)
-Feature	Purpose
-HR/Admin Role	Full system control
-Reset Password via OTP	Data security
-Excel Export	HR reports
-Department-wise leaves	Corporate use
-Activity Log / Timeline	User tracking
-Deployment to Cloud	Public use
-Notification Bell	Real-time alerts
-📄 Viva / Interview Benefit
+✔ Mobile Friendly
+✔ Adjusts Dashboard Layout
+✔ Scrollable Tables on Small Screens
+✔ Touch-Optimized Buttons
 
-This project demonstrates:
+---
 
-✔ JWT Authentication
+## 🧠 Future Scope
 
-✔ MERN Stack
+| Feature                 | Purpose             |
+| ----------------------- | ------------------- |
+| HR / Admin Role         | Full system control |
+| Reset Password via OTP  | Security feature    |
+| Excel Export            | HR reports          |
+| Department-wise leaves  | Corporate use       |
+| Activity Log / Timeline | Track user actions  |
+| Deployment to Cloud     | Public access       |
+| Notification Bell       | Real-time alerts    |
 
-✔ REST API (CRUD)
+---
 
-✔ Nodemailer Integration
+## 📸 Screenshots
 
-✔ PDF Generation
+Create a folder `/screenshots` and add:
 
-✔ Data Modeling (Mongoose)
-
-✔ React Hooks & Context API
-
-✔ Real-Time Search
-
-✔ Responsive Web Design
-
-📸 Suggested Screenshots Folder
-/screenshots/
+```
+screenshots/
 │ login.png
 │ register.png
 │ employee-dashboard.png
@@ -172,8 +196,11 @@ This project demonstrates:
 │ email-notification.png
 │ pdf-export.png
 │ mobile-view.png
+```
 
-📌 Report / PPT Suggested Topics
+---
+
+## 📄 Report / PPT Topics
 
 ✔ Problem Statement
 ✔ Existing System
@@ -187,14 +214,18 @@ This project demonstrates:
 ✔ Conclusion
 ✔ Future Scope
 
-👨‍💻 Developer Information
+---
 
-Name: Basavaraj
-Role: Full Stack Developer
-Goal: Build real-world web apps
-LinkedIn: (Add after deployment)
-GitHub: (Add after upload)
+## 👨‍💻 Developer Info
 
-📜 License
+**Name:** Basavaraj
+**Role:** Full Stack Developer
+**Goal:** Build real-world web apps
+**LinkedIn:** (Add after deployment)
+**GitHub:** (Add after upload)
+
+---
+
+## 📜 License
 
 This project is open-source and can be used for educational purposes.
